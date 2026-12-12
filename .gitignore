@@ -1,0 +1,27 @@
+# Build output
+build/
+build-dongle/
+
+# Zephyr modules (fetched by west)
+.west
+/zephyr/
+modules/
+tools/
+
+# IDE
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OMC
+.omc/

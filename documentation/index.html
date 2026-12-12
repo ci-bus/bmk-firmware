@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction · BMK docs</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<main>
+<h1>BMK firmware</h1>
+<p class="lead">BMK stands for Bluetooth Mechanical Keyboard: a firmware for mechanical keyboards built on Nordic nRF52840 and nRF52833 modules. It runs on <a href="https://zephyrproject.org/">Zephyr RTOS</a> 3.6 and works over USB and Bluetooth Low Energy.</p>
+
+<div class="cards">
+  <a class="card" href="installation.html"><strong>Install</strong><span>Set up the development environment with Docker and VS Code.</span></a>
+  <a class="card" href="building.html"><strong>Build</strong><span>Compile the firmware for a keyboard or for the USB dongle.</span></a>
+  <a class="card" href="flashing.html"><strong>Flash</strong><span>Copy the UF2 file to the keyboard bootloader.</span></a>
+  <a class="card" href="keymap.html"><strong>Customise the keymap</strong><span>Layers, keycodes, tap-hold keys and encoders.</span></a>
+  <a class="card" href="configuration.html"><strong>Configure</strong><span>Every option you can set in <code>keyboard.h</code>.</span></a>
+  <a class="card" href="new-keyboard.html"><strong>Add a keyboard</strong><span>Describe a new PCB with three small files.</span></a>
+</div>
+
+<h2>Features</h2>
+<ul>
+  <li><strong>USB and Bluetooth</strong>: HID keyboard over USB when the cable is plugged in, over Bluetooth Low Energy on battery. See <a href="usb.html">USB</a> and <a href="bluetooth.html">Bluetooth</a>.</li>
+  <li><strong>Layers</strong>: momentary and permanent layer switching, with transparent keys. See <a href="keymap.html">Keymaps and layers</a>.</li>
+  <li><strong>Tap-hold keys</strong>: one key that sends a keycode when tapped and acts as a modifier when held. See <a href="tap-hold.html">Tap-hold</a>.</li>
+  <li><strong>Rotary encoder</strong> and <strong>media keys</strong>. See <a href="encoders.html">Encoders</a> and <a href="keycodes.html">Keycodes</a>.</li>
+  <li><strong>RGB lighting</strong> with WS2812 LEDs. See <a href="rgb.html">RGB lighting</a>.</li>
+  <li><strong>Battery level</strong> reported to the host over Bluetooth. See <a href="battery.html">Battery</a>.</li>
+  <li><strong>Power saving</strong>: the keyboard sleeps when idle and wakes up on a key press. See <a href="power.html">Sleep and power</a>.</li>
+  <li><strong>Gaming mode</strong>: a faster matrix scan that you switch on from the keymap. See <a href="gaming.html">Gaming mode</a>.</li>
+  <li><strong>USB dongle</strong>: a second firmware that receives a keyboard running BMK over Bluetooth and presents it to the computer as a USB keyboard. See <a href="dongle.html">USB dongle</a>.</li>
+  <li><strong>UF2 flashing</strong>: updating the firmware is copying a file to a USB drive. See <a href="flashing.html">Flashing</a>.</li>
+</ul>
+
+<h2>Supported hardware</h2>
+<p>The firmware targets two boards, both defined inside the repository. The keyboard PCBs accept a module with either chip, so every keyboard and the dongle can be built for both boards:</p>
+<table>
+  <tr><th>Board</th><th>Chip</th><th>Used by</th></tr>
+  <tr><td><code>nrf52840</code></td><td>nRF52840</td><td>Keyboards and the USB dongle</td></tr>
+  <tr><td><code>nrf52833</code></td><td>nRF52833</td><td>Keyboards and the USB dongle</td></tr>
+</table>
+<p>The keyboards included in the repository live in <code>app/keyboards</code>:</p>
+<table>
+  <tr><th>Keyboard</th><th>Matrix</th><th>Extras</th></tr>
+  <tr><td><code>miguelio/mk60v1</code></td><td>8 columns × 9 rows</td><td>Encoder, RGB, switchable external power</td></tr>
+  <tr><td><code>miguelio/mk60v2</code></td><td>8 columns × 9 rows</td><td>Encoder</td></tr>
+  <tr><td><code>miguelio/aether75</code></td><td>15 columns × 6 rows</td><td>Encoder, RGB, switchable external power</td></tr>
+</table>
+<p>Any other PCB with one of these chips can be supported by <a href="new-keyboard.html">adding a keyboard</a>. Details about the boards are in <a href="hardware.html">Boards and hardware</a>.</p>
+
+<h2>How the documentation is organised</h2>
+<ul>
+  <li><strong>Getting started</strong> takes you from an empty machine to a flashed keyboard.</li>
+  <li><strong>Keymaps</strong> explains how to decide what every key does.</li>
+  <li><strong>Features</strong> describes what the firmware does on its own and which keys control it.</li>
+  <li><strong>Reference</strong> lists every configuration option and the layout of the source tree.</li>
+  <li><strong>Development</strong> covers new keyboards, the board definitions and debugging with logs.</li>
+</ul>
+</main>
+</body>
+</html>
