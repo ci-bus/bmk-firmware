@@ -116,6 +116,13 @@
 #ifndef POWER_EXT_ON
 #define POWER_EXT_ON true
 #endif
+#ifndef POWER_EXT_ACTIVE_LOW
+#ifdef BOARD_POWER_EXT_ACTIVE_LOW
+#define POWER_EXT_ACTIVE_LOW BOARD_POWER_EXT_ACTIVE_LOW
+#else
+#define POWER_EXT_ACTIVE_LOW true
+#endif
+#endif
 
 #ifndef BATTERY
 #define BATTERY true

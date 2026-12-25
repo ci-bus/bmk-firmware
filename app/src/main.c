@@ -358,6 +358,10 @@ static void rgb_effect_next(void)
 }
 static void rgb_work_handler(struct k_work *work)
 {
+    if (!rgb_on)
+    {
+        return;
+    }
     rgb_effects_update();
 }
 K_WORK_DEFINE(rgb_work_obj, rgb_work_handler);
@@ -403,6 +407,9 @@ static void rgb_power_ext_update(void)
 
 static void rgb_spi_off(void)
 {
+#if RGB_EFFECTS
+    rgb_stop_periodic_task();
+#endif
     if (!rgb_spi_suspended)
     {
         pm_device_action_run(spi_dev, PM_DEVICE_ACTION_SUSPEND);
@@ -416,6 +423,9 @@ static void rgb_spi_on(void)
         pm_device_action_run(spi_dev, PM_DEVICE_ACTION_RESUME);
         rgb_spi_suspended = false;
     }
+#if RGB_EFFECTS
+    rgb_start_periodic_task();
+#endif
 }
 #endif
 
@@ -1148,7 +1158,10 @@ void keyboard_wakeup(void)
     rgb_power_ext_update();
 #endif
 #if RGB_EFFECTS
-    rgb_start_periodic_task();
+    if (rgb_on)
+    {
+        rgb_start_periodic_task();
+    }
 #endif
 #if BATTERY
     bat_start_periodic_task();
@@ -1594,7 +1607,7 @@ void magic_init()
     power_ext = (struct gpio_dt_spec){
         .port = ((pin_power_ext >> 8) ? GPIO1 : GPIO0),
         .pin = (gpio_pin_t)(pin_power_ext & 0xFF),
-        .dt_flags = GPIO_ACTIVE_LOW,
+        .dt_flags = POWER_EXT_ACTIVE_LOW ? GPIO_ACTIVE_LOW : GPIO_ACTIVE_HIGH,
     };
 #endif
 }
@@ -2066,7 +2079,10 @@ int main(void)
 #if RGB || POWER_EXT
     rgb_power_ext_update();
 #if RGB_EFFECTS
-    rgb_start_periodic_task();
+    if (rgb_on)
+    {
+        rgb_start_periodic_task();
+    }
 #endif
 #endif
 

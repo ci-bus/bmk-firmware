@@ -53,7 +53,7 @@ west build -p auto -b nrf52840 -- -DKEYBOARD=miguelio/mk60v1</code></pre>
 <p>Most options in <code>keyboard.h</code> are plain C defines used by the source code. Two of them also change how the project is configured, and the build system reads them directly from the file:</p>
 <table>
   <tr><th>Define</th><th>Effect on the build</th></tr>
-  <tr><td><code>#define RGB true</code></td><td>Adds the LED strip driver and its devicetree overlay, using <code>RGB_PORT</code>, <code>RGB_PIN</code> and <code>RGB_LEDS</code>. The build stops with an error if any of the three is missing.</td></tr>
+  <tr><td><code>#define RGB true</code></td><td>Adds the LED strip driver and its devicetree overlay, using <code>RGB_LEDS</code> and the <code>pin_rgb</code> line of <code>keyboard.c</code>. The build stops with an error if either is missing.</td></tr>
   <tr><td><code>#define LOGS true</code></td><td>Adds the USB serial console used for <a href="logging.html">logs</a>.</td></tr>
 </table>
 <p>Write these lines exactly in this form, with a literal <code>true</code> and numeric values, because they are matched as text.</p>

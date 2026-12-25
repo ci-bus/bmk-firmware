@@ -34,10 +34,15 @@
 #define P0(pin) (0x0000 | (pin & 0xFF))
 #define P1(pin) (0x0100 | (pin & 0xFF))
 
+#if __has_include("pro_micro.h")
+#include "pro_micro.h"
+#endif
+
 extern const uint16_t pin_cols[];
 extern const uint16_t pin_rows[];
 extern const uint16_t pin_encoders[ENCODER_PINS];
 extern const uint16_t pin_power_ext;
+extern const uint16_t pin_rgb;
 
 #define GPIO0 DEVICE_DT_GET(DT_NODELABEL(gpio0))
 #define GPIO1 DEVICE_DT_GET(DT_NODELABEL(gpio1))

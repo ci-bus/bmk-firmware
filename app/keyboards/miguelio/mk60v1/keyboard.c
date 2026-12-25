@@ -35,3 +35,5 @@ const uint16_t pin_encoders[ENCODERS * ENCODER_PINS] = {
 };
 
 const uint16_t pin_power_ext = P1(9);
+
+const uint16_t pin_rgb = P0(26);

@@ -9,8 +9,6 @@
 #define ENCODERS 1
 #define POWER_EXT false
 #define RGB false
-#define RGB_PORT 0
-#define RGB_PIN 26
 #define RGB_LEDS 15
 #define RGB_EFFECTS false
 #define CYCLE_DELAY 2000

@@ -21,8 +21,8 @@
 <h3>"KEYBOARD not defined"</h3>
 <p>The <code>-DKEYBOARD=…</code> argument is missing. It goes at the end of the command, after the <code>--</code> separator.</p>
 
-<h3>"RGB enabled … but RGB_PORT/RGB_PIN/RGB_LEDS not defined"</h3>
-<p><code>keyboard.h</code> has <code>#define RGB true</code> without the three numeric defines that describe the LED chain. See <a href="rgb.html">RGB lighting</a>.</p>
+<h3>"RGB enabled … but pin_rgb not defined in keyboard.c or RGB_LEDS not defined in keyboard.h"</h3>
+<p><code>keyboard.h</code> has <code>#define RGB true</code> without <code>RGB_LEDS</code>, or <code>keyboard.c</code> has no <code>pin_rgb</code> line written as <code>P0(n)</code> or <code>P1(n)</code>. See <a href="rgb.html">RGB lighting</a>.</p>
 
 <h3>"Unknown RGB_EFFECT_ON_STARTUP"</h3>
 <p>The number given in <code>RGB_EFFECT_ON_STARTUP</code> is not one of the effects. Valid values are 0 to 3. See <a href="rgb.html#effects">RGB lighting</a>.</p>
@@ -92,7 +92,7 @@
 <h2>Lighting</h2>
 <h3>The LEDs do not light up</h3>
 <ul>
-  <li>Check <code>RGB_PORT</code>, <code>RGB_PIN</code> and <code>RGB_LEDS</code>.</li>
+  <li>Check <code>pin_rgb</code> and <code>RGB_LEDS</code>.</li>
   <li>If the LEDs are fed through a switch or regulator, enable <code>POWER_EXT</code> and set <code>pin_power_ext</code>.</li>
   <li>Rebuild with <code>-p always</code> after changing any of them.</li>
 </ul>

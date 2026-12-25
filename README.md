@@ -50,8 +50,9 @@ Flash it: double-tap the reset button and copy `app/build/zephyr/zephyr.uf2` to 
 - `miguelio/mk60v1`
 - `miguelio/mk60v2`
 - `miguelio/aether75`
+- `miguelio/rockv4`
 
-Each PCB accepts an nRF52840 or an nRF52833 module. Build with `-b nrf52840` or `-b nrf52833` to match the module soldered on yours.
+`miguelio/rockv4` takes a Pro Micro board: build it with `-b nice_nano` or `-b mt486_dx2`. Each of the other PCBs accepts an nRF52840 or an nRF52833 module. Build with `-b nrf52840` or `-b nrf52833` to match the module soldered on yours.
 
 ## USB dongle
 

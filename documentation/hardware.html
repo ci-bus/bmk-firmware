@@ -10,17 +10,39 @@
 <body>
 <main>
 <h1>Boards and hardware</h1>
-<p class="lead">BMK defines its own two boards inside the repository. They describe the chip, the memory layout and the clock, and are shared by every keyboard that uses that chip.</p>
+<p class="lead">BMK defines its own boards inside the repository. They describe the chip, the memory layout and the clock, and are shared by every keyboard that uses that chip.</p>
 
 <h2>Boards</h2>
 <table>
   <tr><th>Board</th><th>Chip</th><th>Folder</th></tr>
   <tr><td><code>nrf52840</code></td><td>nRF52840 (QIAA)</td><td><code>app/boards/arm/nrf52840</code></td></tr>
   <tr><td><code>nrf52833</code></td><td>nRF52833 (QIAA)</td><td><code>app/boards/arm/nrf52833</code></td></tr>
+  <tr><td><code>mt486_dx2</code></td><td>nRF52840 (QIAA) on the MT486-DX2, a Pro Micro board with an E73 module</td><td><code>app/boards/arm/mt486_dx2</code></td></tr>
+  <tr><td><code>nice_nano</code></td><td>nRF52840 (QIAA) on a nice!nano v2 or compatible Pro Micro board</td><td><code>app/boards/arm/nice_nano</code></td></tr>
 </table>
 <p>The nRF52840 board was written for the Ebyte <strong>E73-2G4M08S1C</strong> module, which has a ceramic antenna and exposes most pins of the chip.</p>
 
-<h2>What both boards have in common</h2>
+<h2 id="pro-micro">Pro Micro boards</h2>
+<p>The <code>mt486_dx2</code> and <code>nice_nano</code> boards have the Arduino Pro Micro footprint. Each one has a <code>pro_micro.h</code> file in its folder that names its pins after the Pro Micro pads, so a keyboard written with those names builds for either board without changes:</p>
+<table>
+  <tr><th>Name</th><th>Meaning</th></tr>
+  <tr><td><code>PRO_MICRO_D0</code> to <code>PRO_MICRO_D10</code>, <code>PRO_MICRO_D14</code> to <code>PRO_MICRO_D16</code>, <code>PRO_MICRO_D18</code> to <code>PRO_MICRO_D21</code></td><td>The pin of the chip behind each Pro Micro pad.</td></tr>
+  <tr><td><code>BOARD_POWER_EXT_PIN</code></td><td>Pin that switches the 3.3 V output of the board.</td></tr>
+  <tr><td><code>BOARD_POWER_EXT_ACTIVE_LOW</code></td><td>Level of that pin that switches the output on. It becomes the default of <code>POWER_EXT_ACTIVE_LOW</code>.</td></tr>
+  <tr><td><code>BOARD_RGB_SCK_PIN</code></td><td>Pin of port 0 used for the LED data clock instead of P0.18, which is the reset pad on these boards.</td></tr>
+</table>
+<p>A keyboard uses them in <code>keyboard.c</code> like any other pin:</p>
+<pre><code>const uint16_t pin_cols[MATRIX_COLS] = {
+    PRO_MICRO_D1,
+    PRO_MICRO_D0,
+};
+
+const uint16_t pin_power_ext = BOARD_POWER_EXT_PIN;
+
+const uint16_t pin_rgb = PRO_MICRO_D3;</code></pre>
+<p>See <code>miguelio/rockv4</code> for a complete example. Build it with <code>-b nice_nano</code> or <code>-b mt486_dx2</code>.</p>
+
+<h2>What the boards have in common</h2>
 <ul>
   <li><strong>Clock</strong>: the 32.768 kHz clock comes from the internal RC oscillator. No external low-frequency crystal is needed.</li>
   <li><strong>Supply</strong>: the firmware expects the chip to be powered through its high-voltage input (VDDH), from USB or from the battery. The battery level is measured on that input.</li>

@@ -50,7 +50,7 @@
 <p>Enable it in <code>keyboard.h</code> and give the pin in <code>keyboard.c</code>:</p>
 <pre><code>#define POWER_EXT true</code></pre>
 <pre><code>const uint16_t pin_power_ext = P1(9);</code></pre>
-<p>The pin is driven high to switch the power on and low to switch it off.</p>
+<p>The pin is driven low to switch the power on and high to switch it off. Set <code>POWER_EXT_ACTIVE_LOW</code> to false for a board that needs the opposite, such as a nice!nano v2.</p>
 <div class="warn">
   <p><code>POWER_EXT</code> can only be enabled together with <code>RGB</code>. A keyboard with <code>POWER_EXT</code> and without <code>RGB</code> does not compile.</p>
 </div>
@@ -71,6 +71,7 @@
   <tr><td><code>POWER_EXT_RGB_LINKED</code></td><td><code>true</code></td><td>Ties the pin to the state of the RGB lighting.</td></tr>
   <tr><td><code>POWER_EXT_RGB_DELAY</code></td><td>5</td><td>Time in ms to wait after switching the power on before sending data to the LEDs.</td></tr>
   <tr><td><code>POWER_EXT_ON</code></td><td><code>true</code></td><td>Initial state of the pin when it is not linked to the RGB lighting.</td></tr>
+  <tr><td><code>POWER_EXT_ACTIVE_LOW</code></td><td><code>true</code></td><td>Level of the pin that switches the power on: low when true, high when false.</td></tr>
 </table>
 </main>
 </body>

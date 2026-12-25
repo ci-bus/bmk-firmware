@@ -48,7 +48,7 @@ extern const uint16_t layers[LAYERS][MATRIX_COLS * MATRIX_ROWS + ENCODERS * ENCO
 <table>
   <tr><th>The PCB has</th><th>Add</th><th>Details</th></tr>
   <tr><td>A rotary encoder</td><td><code>#define ENCODERS 1</code></td><td><a href="encoders.html">Encoders</a></td></tr>
-  <tr><td>WS2812 LEDs</td><td><code>RGB</code>, <code>RGB_PORT</code>, <code>RGB_PIN</code>, <code>RGB_LEDS</code></td><td><a href="rgb.html">RGB lighting</a></td></tr>
+  <tr><td>WS2812 LEDs</td><td><code>RGB</code>, <code>RGB_LEDS</code> and <code>pin_rgb</code> in <code>keyboard.c</code></td><td><a href="rgb.html">RGB lighting</a></td></tr>
   <tr><td>A switchable supply for the LEDs</td><td><code>#define POWER_EXT true</code></td><td><a href="power.html#external-power">External power</a></td></tr>
 </table>
 
@@ -71,13 +71,15 @@ const uint16_t pin_rows[MATRIX_ROWS] = {
 </ul>
 
 <h3>Optional pins</h3>
-<p>Add the encoder pins when <code>ENCODERS</code> is 1 and the external power pin when <code>POWER_EXT</code> is enabled. Leave them out otherwise.</p>
+<p>Add the encoder pins when <code>ENCODERS</code> is 1, the external power pin when <code>POWER_EXT</code> is enabled and the LED data pin when <code>RGB</code> is enabled. Leave them out otherwise.</p>
 <pre><code>const uint16_t pin_encoders[ENCODERS * ENCODER_PINS] = {
     P0(6),
     P0(5),
 };
 
-const uint16_t pin_power_ext = P1(9);</code></pre>
+const uint16_t pin_power_ext = P1(9);
+
+const uint16_t pin_rgb = P0(26);</code></pre>
 
 <div class="note">
   <p>Modules such as the E73 have their own pin numbers. Use the table in the module manual to translate each module pad to the pin name of the chip (P0.xx or P1.xx), which is what the firmware needs.</p>

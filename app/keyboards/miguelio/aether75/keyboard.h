@@ -9,8 +9,6 @@
 #define ENCODERS 1
 #define POWER_EXT true
 #define RGB true
-#define RGB_PORT 1
-#define RGB_PIN 6
 #define RGB_LEDS 6
 #define RGB_EFFECT_ON_STARTUP 2
 #define BATTERY true

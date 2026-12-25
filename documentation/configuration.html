@@ -71,8 +71,6 @@
 <table>
   <tr><th>Option</th><th>Default</th><th>Meaning</th></tr>
   <tr><td><code>RGB</code></td><td><code>false</code></td><td>Enables the WS2812 LEDs.</td></tr>
-  <tr><td><code>RGB_PORT</code></td><td>none</td><td>GPIO port of the LED data pin. Required with <code>RGB</code>.</td></tr>
-  <tr><td><code>RGB_PIN</code></td><td>none</td><td>Pin number of the LED data pin. Required with <code>RGB</code>.</td></tr>
   <tr><td><code>RGB_LEDS</code></td><td>none</td><td>Number of LEDs. Required with <code>RGB</code>.</td></tr>
   <tr><td><code>RGB_ON_STARTUP</code></td><td><code>true</code></td><td>LEDs on when the keyboard starts.</td></tr>
   <tr><td><code>RGB_EFFECTS</code></td><td>same as <code>RGB</code></td><td>Enables the animated effects.</td></tr>
@@ -93,6 +91,7 @@
   <tr><td><code>POWER_EXT_RGB_LINKED</code></td><td><code>true</code></td><td></td><td>The pin follows the state of the RGB lighting.</td></tr>
   <tr><td><code>POWER_EXT_RGB_DELAY</code></td><td>5</td><td>ms</td><td>Wait after switching the power on before sending data to the LEDs.</td></tr>
   <tr><td><code>POWER_EXT_ON</code></td><td><code>true</code></td><td></td><td>Initial state of the pin when it is not linked to the RGB lighting.</td></tr>
+  <tr><td><code>POWER_EXT_ACTIVE_LOW</code></td><td><code>true</code></td><td></td><td>Level of the pin that switches the power on: low when true, high when false.</td></tr>
 </table>
 <p>See <a href="power.html#external-power">External power</a>.</p>
 

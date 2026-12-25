@@ -15,17 +15,16 @@
 <h2>Enable the LEDs</h2>
 <p>In <code>keyboard.h</code>:</p>
 <pre><code>#define RGB true
-#define RGB_PORT 0
-#define RGB_PIN 26
 #define RGB_LEDS 15</code></pre>
+<p>In <code>keyboard.c</code>, with the rest of the pins:</p>
+<pre><code>const uint16_t pin_rgb = P0(26);</code></pre>
 <table>
   <tr><th>Define</th><th>Meaning</th></tr>
   <tr><td><code>RGB</code></td><td>Enables the lighting.</td></tr>
-  <tr><td><code>RGB_PORT</code></td><td>GPIO port of the data pin: <code>0</code> or <code>1</code>.</td></tr>
-  <tr><td><code>RGB_PIN</code></td><td>Pin number of the data pin inside that port.</td></tr>
   <tr><td><code>RGB_LEDS</code></td><td>Number of LEDs in the chain.</td></tr>
+  <tr><td><code>pin_rgb</code></td><td>Data pin of the chain, written as <code>P0(n)</code>, <code>P1(n)</code> or a <a href="hardware.html#pro-micro">Pro Micro name</a>.</td></tr>
 </table>
-<p>The example is the data pin on P0.26 with fifteen LEDs. These four lines are read by the build system, so write them exactly in this form and rebuild with <code>-p always</code> after changing them. See <a href="building.html">Building</a>.</p>
+<p>The example is the data pin on P0.26 with fifteen LEDs. These three lines are read by the build system, so write them exactly in this form and rebuild with <code>-p always</code> after changing them. See <a href="building.html">Building</a>.</p>
 
 <div class="warn">
   <p>The LED data is generated with an SPI peripheral whose clock output is assigned to <strong>P0.18</strong>. Do not use P0.18 for the matrix or for anything else on a keyboard with RGB.</p>
@@ -83,7 +82,7 @@
 <table>
   <tr><th>Option</th><th>Default</th><th>Meaning</th></tr>
   <tr><td><code>RGB</code></td><td><code>false</code></td><td>Enables the lighting.</td></tr>
-  <tr><td><code>RGB_PORT</code>, <code>RGB_PIN</code>, <code>RGB_LEDS</code></td><td>none</td><td>Data pin and length of the chain. Required with <code>RGB</code>.</td></tr>
+  <tr><td><code>RGB_LEDS</code></td><td>none</td><td>Length of the chain. Required with <code>RGB</code>, together with <code>pin_rgb</code> in <code>keyboard.c</code>.</td></tr>
   <tr><td><code>RGB_ON_STARTUP</code></td><td><code>true</code></td><td>Whether the LEDs are on when the keyboard starts.</td></tr>
   <tr><td><code>RGB_EFFECTS</code></td><td>same as <code>RGB</code></td><td>Enables the animated effects.</td></tr>
   <tr><td><code>RGB_EFFECT_ON_STARTUP</code></td><td>1</td><td>Number of the effect active when the keyboard starts.</td></tr>
